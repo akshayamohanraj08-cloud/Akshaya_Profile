@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshaya Mohanraj — Decisioning meets Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#F6F7FA;
+    --panel:#FFFFFF;
+    --panel-2:#EEF1F6;
+    --navy:#1F4B99;
+    --gold:#A9791F;
+    --text:#1B2436;
+    --muted:#5B6478;
+    --line:#DCE0E9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--navy);color:#fff;}
+
+  a{color:inherit;}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    padding:80px 0 60px;
+    background:var(--panel);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-15%;left:60%;
+    width:800px;height:800px;
+    transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(31,75,153,0.06) 0%, rgba(255,255,255,0) 60%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--navy);
+    font-size:14px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:500;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--navy);
+  }
+  .rule-line{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(14px,2.2vw,17px);
+    color:var(--muted);
+    margin-bottom:14px;
+    white-space:pre-wrap;
+  }
+  .rule-line .kw{color:var(--gold); font-weight:500;}
+  .rule-line .fn{color:var(--navy); font-weight:500;}
+
+  h1{
+    font-family:'IBM Plex Sans',sans-serif;
+    font-weight:700;
+    font-size:clamp(36px,5.6vw,58px);
+    line-height:1.12;
+    letter-spacing:-.01em;
+    margin:16px 0 22px;
+    color:var(--text);
+  }
+  h1 span{color:var(--navy);}
+
+  .sub{
+    max-width:580px;
+    color:var(--muted);
+    font-size:clamp(16px,1.7vw,19px);
+    margin-bottom:38px;
+  }
+
+  /* signature: transform diagram */
+  .transform{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-top:8px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    padding:11px 18px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--panel-2);
+    color:var(--text);
+    white-space:nowrap;
+    font-weight:500;
+  }
+  .arrow{
+    color:var(--navy);
+    font-size:20px;
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:.5; transform:translateX(0);}
+    50%{opacity:1; transform:translateX(4px);}
+  }
+  .node-graph{
+    width:34px;height:24px;
+    position:relative;
+  }
+  .node-graph span{
+    position:absolute;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--gold);
+  }
+  .node-graph span:nth-child(1){top:0;left:0;}
+  .node-graph span:nth-child(2){top:0;left:28px;}
+  .node-graph span:nth-child(3){top:18px;left:14px;}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:76px 0;border-top:1px solid var(--line);}
+  .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin-bottom:16px;
+    font-weight:500;
+  }
+  h2{
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:clamp(24px,3.2vw,31px);
+    font-weight:700;
+    margin-bottom:30px;
+    letter-spacing:-.01em;
+    line-height:1.3;
+    color:var(--text);
+  }
+
+  /* journey timeline as rule-flow */
+  .flow{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .flow-item{
+    display:grid;
+    grid-template-columns:22px 1fr;
+    gap:20px;
+    padding-bottom:36px;
+    position:relative;
+  }
+  .flow-item::before{
+    content:"";
+    position:absolute;
+    left:10px;top:22px;
+    bottom:0;
+    width:1px;
+    background:var(--line);
+  }
+  .flow-item:last-child::before{display:none;}
+  .flow-dot{
+    width:22px;height:22px;
+    border-radius:50%;
+    border:2px solid var(--navy);
+    background:var(--panel);
+    display:flex;align-items:center;justify-content:center;
+    z-index:1;
+  }
+  .flow-dot::after{
+    content:"";
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--navy);
+  }
+  .flow-title{
+    font-family:'IBM Plex Sans',sans-serif;
+    font-weight:600;
+    font-size:18.5px;
+    margin-bottom:5px;
+    color:var(--text);
+  }
+  .flow-meta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--gold);
+    margin-bottom:9px;
+    font-weight:500;
+  }
+  .flow-desc{color:var(--muted); font-size:15.5px; max-width:580px;}
+
+  /* skills as rule tags */
+  .tag-groups{display:flex; flex-direction:column; gap:24px;}
+  .tag-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
+  .tag-row .tlabel{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--muted);
+    width:130px;
+    flex-shrink:0;
+    font-weight:500;
+  }
+  .tag{
+    font-size:14.5px;
+    padding:8px 16px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    color:var(--text);
+  }
+
+  /* CTA / card concept */
+  .cta{
+    text-align:center;
+    padding:90px 0 100px;
+    background:var(--panel);
+  }
+  .cta h2{margin-bottom:16px;}
+  .cta p{color:var(--muted); max-width:500px; margin:0 auto 36px; font-size:16.5px;}
+  .btn-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14.5px;
+    padding:14px 26px;
+    border-radius:8px;
+    text-decoration:none;
+    display:inline-block;
+    font-weight:500;
+  }
+  .btn-primary{background:var(--navy); color:#fff;}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+
+  footer{
+    text-align:center;
+    padding:32px 0 54px;
+    color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    background:var(--panel);
+  }
+
+  @media (max-width:600px){
+    .tag-row{flex-direction:column; align-items:flex-start;}
+    .tag-row .tlabel{width:auto; margin-bottom:2px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .arrow{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Live profile · scanned from pitch card</div>
+
+    <div class="rule-line"><span class="kw">IF</span> experience = 7_years <span class="kw">AND</span> domain = <span class="fn">ODM</span> <span class="kw">THEN</span> role = "Rules Expert"</div>
+
+    <h1>I taught business rules<br>how to <span>decide.</span><br>Now I'm teaching them<br>how to <span>learn.</span></h1>
+
+    <p class="sub">Akshaya Mohanraj — 7 years building enterprise decisioning systems on IBM Operational Decision Manager, now extending that expertise into AI &amp; Business Analytics.</p>
+
+    <div class="transform">
+      <div class="chip">IBM ODM · static rules</div>
+      <span class="arrow">→</span>
+      <div class="node-graph"><span></span><span></span><span></span></div>
+      <div class="chip">Agentic AI · adaptive decisions</div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="label">The shift</div>
+    <h2>From writing rules to training systems that write their own</h2>
+
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-dot"></div>
+        <div>
+          <div class="flow-meta">7 YEARS · IBM</div>
+          <div class="flow-title">Business Rules &amp; Decisioning — IBM ODM</div>
+          <div class="flow-desc">Delivered enterprise decision-automation systems for clients including UPS, Tryg, and Bank of America — as an individual contributor and within delivery teams. Recognized with the On-the-Spot Award, Star of the Month Award, and Star Team Award.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot"></div>
+        <div>
+          <div class="flow-meta">FOUNDATION COMPLETE</div>
+          <div class="flow-title">Generative &amp; Agentic AI</div>
+          <div class="flow-desc">Built a working foundation in how generative models reason and how agentic systems plan, decide, and act — the natural next layer above static rule engines.</div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot"></div>
+        <div>
+          <div class="flow-meta">IN PROGRESS</div>
+          <div class="flow-title">PGDM, AI &amp; Business Analytics</div>
+          <div class="flow-desc">Formalizing the transition — connecting enterprise decision logic with the analytics and AI methods that make those decisions adaptive.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="strengths">
+  <div class="wrap">
+    <div class="label">Why this combination is rare</div>
+    <h2>Most AI talent doesn't understand enterprise rule logic.<br>Most rules experts don't understand AI. I understand both.</h2>
+
+    <div class="tag-groups">
+      <div class="tag-row">
+        <span class="tlabel">DECISIONING</span>
+        <span class="tag">IBM ODM</span>
+        <span class="tag">Business Rule Design</span>
+        <span class="tag">Enterprise Decision Automation</span>
+      </div>
+      <div class="tag-row">
+        <span class="tlabel">EMERGING AI</span>
+        <span class="tag">Generative AI Foundations</span>
+        <span class="tag">Agentic AI Concepts</span>
+        <span class="tag">AI &amp; Business Analytics (PGDM)</span>
+      </div>
+      <div class="tag-row">
+        <span class="tlabel">TRACK RECORD</span>
+        <span class="tag">On-the-Spot Award</span>
+        <span class="tag">Star of the Month Award</span>
+        <span class="tag">Star Team Award</span>
+        <span class="tag">Individual contributor &amp; team developer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="label">Let's talk</div>
+    <h2>Open to a 15-minute conversation</h2>
+    <p>If your team is trying to make decision systems smarter — not just faster — I'd like to show you how this background applies.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="mailto:akshayamohanraj08@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/akshaya-mohanraj-188505215/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>Akshaya Mohanraj · IBM ODM → AI &amp; Business Analytics</footer>
+
+</body>
+</html>
